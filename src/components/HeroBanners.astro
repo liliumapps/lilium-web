@@ -1,0 +1,12 @@
+---
+// Two store banners, tilted and overlapping: the studio hero's picture.
+interface Props {
+  front: string
+  back?: string
+}
+const { front, back } = Astro.props
+---
+<div class="hero-media banners" aria-hidden="true">
+  {back && <img class="hero-banner back" src={back} alt="" width="1024" height="500" />}
+  <img class="hero-banner front" src={front} alt="" width="1024" height="500" />
+</div>

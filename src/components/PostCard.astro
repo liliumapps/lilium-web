@@ -1,0 +1,14 @@
+---
+import site from "virtual:lilium/site"
+import { formatDate, postUrl, type Post } from "../blog"
+interface Props {
+  post: Post
+}
+const { post } = Astro.props
+const main = site.groups[post.data.groups[0]]
+---
+<a class="post-card" href={postUrl(post.id)}>
+  <p class="meta">{main.title} · <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time></p>
+  <h3>{post.data.title}</h3>
+  <p>{post.data.summary}</p>
+</a>

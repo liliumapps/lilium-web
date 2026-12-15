@@ -1,0 +1,69 @@
+---
+// The footer: Lilium Apps (the mark, the tagline, its other apps, and the
+// website, email, Reddit, and X), and the site's own links. On the studio's
+// own site the mark is its copyright, and the apps are on the page already.
+import site from "virtual:lilium/site"
+import { apps, studio } from "../config"
+import { getBlog } from "../blog"
+import { entries } from "../entries"
+import { utm } from "../utm"
+
+const { posts } = await getBlog()
+const tag = (url: string, campaign: string) => utm(url, site.utmSource, campaign)
+const others = apps.filter(a => a.url !== site.url)
+const isStudio = site.kind === "studio"
+const hasPrivacy = (await entries("pages")).some((p: { id: string }) => p.id === "privacy")
+---
+<footer class="footer">
+  <div>
+    {isStudio ? (
+      <span class="made-by">
+        <img src="/mark.svg" alt="" width="22" height="22" />
+        <span>© {new Date().getFullYear()} Lilium Apps</span>
+      </span>
+    ) : (
+      <a class="made-by" href={tag(studio.url, "footer")}>
+        <img src="/lilium-mark.svg" alt="" width="22" height="22" />
+        <span>Made by Lilium Apps</span>
+      </a>
+    )}
+    <p class="tagline">{studio.tagline}</p>
+    {!isStudio && <p class="footer-apps">
+      More from Lilium Apps:{" "}
+      {others.map((a, i) => (
+        <>
+          {i > 0 && " · "}
+          <a href={tag(a.url, "footer_apps")}>{a.name}</a>
+        </>
+      ))}
+      {" · "}
+      <a href={tag(studio.developerPage, "more_apps")}>All apps on Google Play</a>
+    </p>}
+  </div>
+  <div>
+    <p class="footer-links">
+      {posts.length > 0 && <a href="/blog/">Blog</a>}
+      {site.docs && <a href="/docs/">Guide</a>}
+      {site.source && <a href={site.source.url} target="_blank" rel="noopener noreferrer">GitHub ({site.source.license})</a>}
+      {isStudio && <a href={tag(studio.developerPage, "footer")}>Google Play</a>}
+      {hasPrivacy && <a href="/privacy/">Privacy</a>}
+      <a href="/llms.txt">llms.txt</a>
+    </p>
+    <div class="socials">
+      {!isStudio && (
+        <a href={tag(studio.url, "footer")} aria-label="Lilium Apps website" title="liliumapps.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        </a>
+      )}
+      <a href={`mailto:${studio.email}`} aria-label={`Email ${studio.email}`} title={studio.email}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+      </a>
+      <a href={tag(studio.reddit, "footer")} aria-label="r/LiliumApps on Reddit" title="r/LiliumApps">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.1a2.2 2.2 0 0 0-3.7-1.6 10.8 10.8 0 0 0-5.8-1.8l1-4.6 3.2.7a1.6 1.6 0 1 0 .2-1l-3.6-.8a.5.5 0 0 0-.6.4l-1.1 5.3a10.8 10.8 0 0 0-5.9 1.8 2.2 2.2 0 1 0-2.4 3.6 4.3 4.3 0 0 0 0 .7c0 3.5 4 6.3 9 6.3s9-2.8 9-6.3a4.3 4.3 0 0 0 0-.7 2.2 2.2 0 0 0 1.7-2zM7.3 13.6a1.6 1.6 0 1 1 1.6 1.6 1.6 1.6 0 0 1-1.6-1.6zm8.9 4.2a5.7 5.7 0 0 1-4.2 1.3 5.7 5.7 0 0 1-4.2-1.3.4.4 0 0 1 .6-.6 4.9 4.9 0 0 0 3.6 1 4.9 4.9 0 0 0 3.6-1 .4.4 0 1 1 .6.6zm-.3-2.6a1.6 1.6 0 1 1 1.6-1.6 1.6 1.6 0 0 1-1.6 1.6z"/></svg>
+      </a>
+      <a href={tag(studio.x, "footer")} aria-label="@liliumapps on X" title="@liliumapps">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.3 5.5-6.3zm-1.2 17.9h1.9L7.1 4.2H5.1l11.9 16z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>

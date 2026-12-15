@@ -1,0 +1,72 @@
+---
+// /blog/<slug>/: an article (its one and only URL), or a group's first page.
+// Group names and article names never clash (blog.ts checks).
+import { render } from "astro:content"
+import site from "virtual:lilium/site"
+import Base from "../../layouts/Base.astro"
+import BlogList from "../../components/BlogList.astro"
+import PostCard from "../../components/PostCard.astro"
+import StoreButton from "../../components/StoreButton.astro"
+import { formatDate, getBlog, groupUrl, type Post } from "../../blog"
+import { breadcrumbJsonLd, postJsonLd } from "../../seo"
+
+export async function getStaticPaths() {
+  const { posts, groups } = await getBlog()
+  return [
+    ...groups.map(g => ({ params: { slug: g.key }, props: { group: g.key } })),
+    ...posts.map(post => ({ params: { slug: post.id }, props: { post } })),
+  ]
+}
+
+const { group, post } = Astro.props as { group?: string; post?: Post }
+let view: any = null
+if (post) {
+  const { Content } = await render(post)
+  const { posts, groups } = await getBlog()
+  const main = groups.find(g => g.key === post.data.groups[0])!
+  const related = [...main.posts, ...posts].filter((p, i, all) => p.id !== post.id && all.indexOf(p) === i).slice(0, 2)
+  const crumbs: [string, string][] = [[site.name, "/"], ["Blog", "/blog/"], [main.title, groupUrl(main.key)], [post.data.title, `/blog/${post.id}/`]]
+  view = { Content, main, related, crumbs, inGroups: groups.filter(g => post.data.groups.includes(g.key)) }
+}
+---
+{group && <BlogList group={group} page={1} />}
+{post && view && (
+  <Base
+    title={post.data.title}
+    description={post.data.summary}
+    path={`/blog/${post.id}/`}
+    image={post.data.cover}
+    type="article"
+    jsonLd={[postJsonLd(site, post), breadcrumbJsonLd(site, view.crumbs)]}
+  >
+    <article class="section post">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href={groupUrl(view.main.key)}>{view.main.title}</a></li>
+        </ol>
+      </nav>
+      <h1>{post.data.title}</h1>
+      <div class="post-meta">
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+        {post.data.updated && <span>Updated {formatDate(post.data.updated)}</span>}
+        <ul class="chips" aria-label="Listed in">
+          {view.inGroups.map((g: any) => <li><a href={groupUrl(g.key)}>{g.title}</a></li>)}
+        </ul>
+      </div>
+      {post.data.cover && <img class="post-cover" src={post.data.cover} alt={post.data.coverAlt ?? ""} />}
+      <div class="prose">
+        <view.Content />
+      </div>
+      <p><StoreButton campaign="blog" /></p>
+      {view.related.length > 0 && (
+        <section class="related">
+          <h2>Read next</h2>
+          <ul class="post-grid">
+            {view.related.map((p: Post) => <li><PostCard post={p} /></li>)}
+          </ul>
+        </section>
+      )}
+    </article>
+  </Base>
+)}

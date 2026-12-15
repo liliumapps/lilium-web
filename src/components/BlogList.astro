@@ -1,0 +1,69 @@
+---
+// One page of a list: everything (/blog/) or one group (/blog/<group>/), with
+// the groups as chips to switch between. Lists link to articles; they never
+// hold an article's text, so an article has one URL whatever lists it's in.
+import site from "virtual:lilium/site"
+import Base from "../layouts/Base.astro"
+import PostCard from "./PostCard.astro"
+import { blogUrl, getBlog, groupUrl, pageCount, pageOf } from "../blog"
+import { breadcrumbJsonLd, collectionJsonLd } from "../seo"
+
+interface Props {
+  /** The group's key, or none for everything. */
+  group?: string
+  page: number
+}
+const { group, page } = Astro.props
+const { posts, groups } = await getBlog()
+const current = group ? groups.find(g => g.key === group)! : undefined
+const items = current ? current.posts : posts
+const pages = pageCount(items.length)
+const url = (n: number) => (group ? groupUrl(group, n) : blogUrl(n))
+const path = url(page)
+const heading = current ? current.title : "Blog"
+const intro = current ? current.intro : `Tips, news, and release notes for ${site.name}, newest first.`
+const title = page > 1 ? `${heading}, page ${page}` : heading
+// A group too small to be worth a search result stays out (its articles are all on /blog/).
+const noindex = (current && !current.indexable) || items.length === 0
+const crumbs: [string, string][] = [[site.name, "/"], ["Blog", "/blog/"], ...(current ? [[current.title, groupUrl(current.key)] as [string, string]] : [])]
+---
+<Base
+  title={title}
+  description={intro}
+  path={path}
+  noindex={noindex}
+  jsonLd={[collectionJsonLd(site, `${heading} · ${site.name}`, path, intro), breadcrumbJsonLd(site, crumbs)]}
+>
+  <section class="section page-head">
+    {current && (
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol><li><a href="/blog/">Blog</a></li><li>{current.title}</li></ol>
+      </nav>
+    )}
+    <h1>{heading}</h1>
+    <p class="intro">{intro}</p>
+    {groups.length > 0 && (
+      <ul class="chips" aria-label="Groups">
+        <li><a href="/blog/" aria-current={!group ? "page" : undefined}>All<span class="count">{posts.length}</span></a></li>
+        {groups.map(g => (
+          <li><a href={groupUrl(g.key)} aria-current={g.key === group ? "page" : undefined}>{g.title}<span class="count">{g.posts.length}</span></a></li>
+        ))}
+      </ul>
+    )}
+    {items.length === 0 ? (
+      <p class="empty">Nothing here yet.</p>
+    ) : (
+      <ul class="post-grid">
+        {pageOf(items, page).map(post => <li><PostCard post={post} /></li>)}
+      </ul>
+    )}
+    {pages > 1 && (
+      <nav class="pager" aria-label="Pages">
+        {page > 1 ? <a href={url(page - 1)}>← Newer</a> : <span />}
+        <span>Page {page} of {pages}</span>
+        {page < pages ? <a href={url(page + 1)}>Older →</a> : <span />}
+      </nav>
+    )}
+    <p class="muted see-all"><a href={group ? `/blog/${group}/rss.xml` : "/blog/rss.xml"}>RSS feed</a></p>
+  </section>
+</Base>

@@ -1,0 +1,20 @@
+---
+// The guide's sections and pages (site.docs), with the current one marked.
+interface Props {
+  nav: { title: string; pages: { id: string; label: string }[] }[]
+  current: string
+}
+const { nav, current } = Astro.props
+---
+<nav class="doc-nav" aria-label="Guide">
+  {nav.map(section => (
+    <div>
+      <p class="doc-nav-title">{section.title}</p>
+      <ul>
+        {section.pages.map(page => (
+          <li><a href={`/docs/${page.id}/`} aria-current={page.id === current ? "page" : undefined}>{page.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</nav>

@@ -1,0 +1,12 @@
+---
+// /blog/page/<n>/: the rest of everything, past the first page.
+import BlogList from "../../components/BlogList.astro"
+import { getBlog, pageCount } from "../../blog"
+
+export async function getStaticPaths() {
+  const { posts } = await getBlog()
+  return Array.from({ length: pageCount(posts.length) - 1 }, (_, i) => ({ params: { n: String(i + 2) } }))
+}
+const page = Number(Astro.params.n)
+---
+<BlogList page={page} />

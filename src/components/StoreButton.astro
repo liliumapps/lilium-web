@@ -1,0 +1,20 @@
+---
+// The Google Play button. Until the app is released (site.released: false) it
+// keeps its place without a link.
+import site from "virtual:lilium/site"
+import { utm } from "../utm"
+
+interface Props {
+  class?: string
+  label?: string
+  soonLabel?: string
+  campaign: string
+}
+const { class: className = "button", label = "Get it on Google Play", soonLabel = "Coming soon to Google Play", campaign } = Astro.props
+const released = site.released !== false && site.googlePlay
+---
+{released ? (
+  <a class={className} href={utm(site.googlePlay!, site.utmSource, campaign)}>{label}</a>
+) : (
+  <span class={`${className} soon`}>{soonLabel}</span>
+)}

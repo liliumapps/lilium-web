@@ -1,0 +1,21 @@
+---
+// A screenshot of the app in a phone: public/screens/<name>.webp (1080 × 2424,
+// as the phone takes it, demo status bar and all), drawn in a thin-bezelled
+// body with a camera hole and side buttons, all in CSS so it scales cleanly.
+interface Props {
+  name: string
+  label: string
+  eager?: boolean
+}
+const { name, label, eager = false } = Astro.props
+---
+<div class="phone">
+  <div class="phone-body">
+    <span class="phone-button power" aria-hidden="true"></span>
+    <span class="phone-button volume" aria-hidden="true"></span>
+    <div class="phone-screen">
+      <img src={`/screens/${name}.webp`} alt={label} width="1080" height="2424" loading={eager ? "eager" : "lazy"} decoding="async" />
+      <span class="phone-camera" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>

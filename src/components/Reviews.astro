@@ -1,0 +1,47 @@
+---
+// Quotes from public reviews, each credited to its source, so adding a source
+// is a data change, not a layout one.
+import site from "virtual:lilium/site"
+import { utm } from "../utm"
+
+interface Props {
+  heading: string
+  items: { source: string; author: string; rating?: number; quote: string; url?: string }[]
+  sources: Record<string, { label: string; url: string }>
+}
+const { heading, items, sources } = Astro.props
+const tag = (url: string, campaign: string) => utm(url, site.utmSource, campaign)
+---
+<section id="reviews" class="section reviews">
+  <p class="eyebrow center">Reviews</p>
+  <h2 class="center">{heading}</h2>
+  <div class="review-grid">
+    {items.map(r => {
+      const from = sources[r.source]
+      return (
+        <figure class="review">
+          {r.rating && (
+            <p class="review-stars" aria-label={`Rated ${r.rating} out of 5`}>
+              {"★".repeat(r.rating)}
+              <span>{"★".repeat(5 - r.rating)}</span>
+            </p>
+          )}
+          <blockquote>
+            <p>“{r.quote}”</p>
+          </blockquote>
+          <figcaption>
+            <strong>{r.author}</strong> on <a href={tag(r.url || from.url, "reviews")} rel="noopener noreferrer">{from.label}</a>
+          </figcaption>
+        </figure>
+      )
+    })}
+  </div>
+  <p class="center review-more">
+    {Object.values(sources).map(({ label, url }, i) => (
+      <>
+        {i > 0 && " · "}
+        <a href={tag(url, "more_reviews")}>More reviews on {label}</a>
+      </>
+    ))}
+  </p>
+</section>

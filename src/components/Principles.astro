@@ -1,0 +1,21 @@
+---
+interface Props {
+  id?: string
+  eyebrow?: string
+  heading: string
+  items: [string, string][]
+}
+const { id, eyebrow = "Principles", heading, items } = Astro.props
+---
+<section id={id} class="section principles">
+  <p class="eyebrow center">{eyebrow}</p>
+  <h2 class="center">{heading}</h2>
+  <div class="principle-grid">
+    {items.map(([title, body]) => (
+      <div class="principle">
+        <h3>{title}</h3>
+        <p>{body}</p>
+      </div>
+    ))}
+  </div>
+</section>

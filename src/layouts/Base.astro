@@ -1,0 +1,73 @@
+---
+// Every page: <head> (title, canonical, social cards, structured data, the
+// palette), the nav, and the footer. `path` gives the page its canonical URL;
+// a page without one, or with `noindex`, is kept out of search results and the
+// sitemap.
+import fs from "node:fs"
+import path from "node:path"
+import site from "virtual:lilium/site"
+import { palette, tokensCss } from "../tokens"
+import { getBlog } from "../blog"
+import Nav from "../components/Nav.astro"
+import Footer from "../components/Footer.astro"
+import "../styles/global.css"
+
+interface Props {
+  title?: string
+  description?: string
+  path?: string
+  noindex?: boolean
+  jsonLd?: object | object[]
+  image?: string
+  type?: "website" | "article"
+}
+
+const { title, description, path: pagePath, noindex = false, jsonLd, image = "/og-image.png", type = "website" } = Astro.props
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} ${site.kind === "studio" ? "—" : "-"} ${site.tagline}`
+const summary = description || site.description
+const url = pagePath && `${site.url}${pagePath}`
+const imageUrl = image.startsWith("http") ? image : `${site.url}${image}`
+const css = tokensCss(site.brand)
+const hasSvgIcon = fs.existsSync(path.join(process.cwd(), "public/favicon.svg"))
+const og = site.ogImage ?? { width: 1024, height: 500 }
+const { posts } = await getBlog()
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={summary} />
+    {url && !noindex ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content={palette(site.brand).light["theme-color"]} />
+    {hasSvgIcon && <link rel="icon" href="/favicon.svg" type="image/svg+xml" />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {posts.length > 0 && <link rel="alternate" type="application/rss+xml" title={`${site.name} blog`} href="/blog/rss.xml" />}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={summary} />
+    {url && <meta property="og:url" content={url} />}
+    <meta property="og:image" content={imageUrl} />
+    {image === "/og-image.png" && <meta property="og:image:width" content={String(og.width)} />}
+    {image === "/og-image.png" && <meta property="og:image:height" content={String(og.height)} />}
+    <meta property="og:type" content={type} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={summary} />
+    <meta name="twitter:image" content={imageUrl} />
+    <style is:inline set:html={css}></style>
+    <script is:inline set:html={themeScript}></script>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

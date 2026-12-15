@@ -1,0 +1,25 @@
+---
+// A grid of linked cards with an eyebrow and heading over them; anything in
+// the default slot goes underneath (a line of help, say).
+interface Props {
+  id?: string
+  eyebrow: string
+  heading: string
+  items: { title: string; body: string; href: string; action: string }[]
+}
+const { id, eyebrow, heading, items } = Astro.props
+---
+<section id={id} class="section">
+  <p class="eyebrow center">{eyebrow}</p>
+  <h2 class="center">{heading}</h2>
+  <div class="tile-grid">
+    {items.map(t => (
+      <a class="tile" href={t.href}>
+        <h3>{t.title}</h3>
+        <p>{t.body}</p>
+        <span>{t.action}</span>
+      </a>
+    ))}
+  </div>
+  {Astro.slots.has("default") && <p class="center muted tiles-help"><slot /></p>}
+</section>

@@ -1,0 +1,43 @@
+---
+// What the app does: a card per feature, each with its own screenshot, and a
+// row of smaller ones without.
+import PhoneScreen from "./PhoneScreen.astro"
+
+interface Props {
+  eyebrow?: string
+  heading: string
+  items: { screen: string; eyebrow: string; title: string; body: string }[]
+  more?: [string, string][]
+  /** Three to a row, with smaller phones. */
+  three?: boolean
+}
+const { eyebrow = "What you get", heading, items, more = [], three = false } = Astro.props
+---
+<section id="features" class="section">
+  <p class="eyebrow center">{eyebrow}</p>
+  <h2 class="center">{heading}</h2>
+  <div class:list={["bento", { three }]}>
+    {items.map(f => (
+      <article class="feature">
+        <div class="feature-media">
+          <PhoneScreen name={f.screen} label={f.title} />
+        </div>
+        <div class="feature-text">
+          <p class="eyebrow">{f.eyebrow}</p>
+          <h3>{f.title}</h3>
+          <p>{f.body}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  {more.length > 0 && (
+    <div class="more">
+      {more.map(([title, body]) => (
+        <div>
+          <h4>{title}</h4>
+          <p>{body}</p>
+        </div>
+      ))}
+    </div>
+  )}
+</section>

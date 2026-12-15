@@ -1,0 +1,25 @@
+{
+  "name": "@liliumapps/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The shared Astro theme for Lilium Apps' app websites",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./content": "./src/content.ts",
+    "./config": "./src/config.ts",
+    "./apps": "./src/apps.ts",
+    "./blog": "./src/blog.ts",
+    "./utm": "./src/utm.ts",
+    "./seo": "./src/seo.ts",
+    "./tokens": "./src/tokens.ts",
+    "./components/*": "./src/components/*",
+    "./layouts/*": "./src/layouts/*",
+    "./routes/*": "./src/routes/*"
+  },
+  "files": ["src", "scripts"],
+  "peerDependencies": {
+    "astro": "^7.5.0"
+  }
+}

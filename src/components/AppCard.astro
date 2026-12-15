@@ -1,0 +1,36 @@
+---
+// A project's card on the studio page: its banner over its words. The whole
+// card links to its site (the title's link stretches over it); the buttons go
+// to the store, the install guide, or the source. `campaign` tags the links
+// with the section the card is in.
+import site from "virtual:lilium/site"
+import type { Project } from "../apps"
+import { utm } from "../utm"
+
+interface Props {
+  app: Project
+  campaign: string
+}
+const { app, campaign } = Astro.props
+const tag = (url: string, c: string) => utm(url, site.utmSource, c)
+const href = app.url || app.store
+---
+<article class="app">
+  {app.banner && (
+    <div class:list={["app-banner", { terminal: !app.store }]}>
+      <img src={app.banner} alt="" width="1024" height="500" loading="lazy" decoding="async" />
+    </div>
+  )}
+  <div class="app-text">
+    <div class="card-top">
+      <h3>{href ? <a class="stretched" href={tag(href, campaign)}>{app.name}</a> : app.name}</h3>
+      <span class="status">{app.status}</span>
+    </div>
+    <p>{app.summary}</p>
+    <div class="app-actions">
+      {app.store && <a class="button" href={tag(app.store, "install_button")}>Get it on Google Play</a>}
+      {app.install && <a class="button" href={tag(app.install, "install_button")}>Install</a>}
+      {app.source && <a class="button ghost-dark" href={app.source}>View on GitHub</a>}
+    </div>
+  </div>
+</article>

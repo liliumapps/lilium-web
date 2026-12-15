@@ -1,0 +1,23 @@
+---
+// A section of project cards; a lone card is centred at one column's width.
+import AppCard from "./AppCard.astro"
+import type { Project } from "../apps"
+
+interface Props {
+  id: string
+  eyebrow: string
+  heading: string
+  items: Project[]
+  campaign: string
+}
+const { id, eyebrow, heading, items, campaign } = Astro.props
+---
+{items.length > 0 && (
+  <section id={id} class="section">
+    <p class="eyebrow center">{eyebrow}</p>
+    <h2 class="center">{heading}</h2>
+    <div class:list={["apps", { single: items.length === 1 }]}>
+      {items.map(app => <AppCard app={app} campaign={campaign} />)}
+    </div>
+  </section>
+)}

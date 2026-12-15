@@ -1,0 +1,15 @@
+---
+import StoreButton from "./StoreButton.astro"
+// A closing call to action: the store button, or whatever is in the default slot.
+interface Props {
+  id?: string
+  heading: string
+  line: string
+}
+const { id, heading, line } = Astro.props
+---
+<section id={id} class="cta">
+  <h2>{heading}</h2>
+  <p>{line}</p>
+  {Astro.slots.has("default") ? <div class="hero-actions center-actions"><slot /></div> : <StoreButton campaign="cta" />}
+</section>

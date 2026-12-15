@@ -1,0 +1,22 @@
+---
+// The newest articles, for the home page; nothing at all until there are some.
+import { getBlog } from "../blog"
+import PostCard from "./PostCard.astro"
+interface Props {
+  heading?: string
+  count?: number
+}
+const { heading = "Tips, news, and release notes", count = 3 } = Astro.props
+const { posts } = await getBlog()
+const latest = posts.slice(0, count)
+---
+{latest.length > 0 && (
+  <section id="blog" class="section">
+    <p class="eyebrow center">From the blog</p>
+    <h2 class="center">{heading}</h2>
+    <ul class="post-grid">
+      {latest.map(post => <li><PostCard post={post} /></li>)}
+    </ul>
+    <p class="center see-all"><a href="/blog/">All articles →</a></p>
+  </section>
+)}

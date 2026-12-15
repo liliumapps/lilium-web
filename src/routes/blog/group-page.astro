@@ -1,0 +1,14 @@
+---
+// /blog/<group>/page/<n>/: the rest of a group, past its first page.
+import BlogList from "../../components/BlogList.astro"
+import { getBlog, pageCount } from "../../blog"
+
+export async function getStaticPaths() {
+  const { groups } = await getBlog()
+  return groups.flatMap(g =>
+    Array.from({ length: pageCount(g.posts.length) - 1 }, (_, i) => ({ params: { group: g.key, n: String(i + 2) } })),
+  )
+}
+const { group, n } = Astro.params
+---
+<BlogList group={group} page={Number(n)} />

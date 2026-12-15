@@ -1,0 +1,21 @@
+---
+// /<slug>/: a plain page from src/content/pages/<slug>.md (the privacy policy:
+// Google Play links to /privacy/, so keep that name).
+import { getCollection, render, type CollectionEntry } from "astro:content"
+import Base from "../layouts/Base.astro"
+import { formatDate } from "../blog"
+
+export async function getStaticPaths() {
+  const pages = await getCollection("pages")
+  return pages.map((page: CollectionEntry<"pages">) => ({ params: { page: page.id }, props: { page } }))
+}
+const { page } = Astro.props as { page: CollectionEntry<"pages"> }
+const { Content } = await render(page)
+---
+<Base title={page.data.title} description={page.data.description} path={`/${page.id}/`}>
+  <article class="section prose policy">
+    <h1>{page.data.heading ?? page.data.title}</h1>
+    {page.data.updated && <p class="muted">Last updated {formatDate(page.data.updated)}</p>}
+    <Content />
+  </article>
+</Base>

@@ -1,0 +1,42 @@
+---
+// /docs/<id>/: one page of the guide, with the sections beside it.
+import { render } from "astro:content"
+import site from "virtual:lilium/site"
+import Base from "../../layouts/Base.astro"
+import DocNav from "../../components/DocNav.astro"
+import { breadcrumbJsonLd } from "../../seo"
+import { getGuide, type DocPage } from "./guide"
+
+export async function getStaticPaths() {
+  const { order } = await getGuide()
+  return order.map(page => ({ params: { id: page.id }, props: { page } }))
+}
+
+const { page } = Astro.props as { page: DocPage }
+const { sections, order } = await getGuide()
+const at = order.findIndex(p => p.id === page.id)
+const previous = order[at - 1]
+const next = order[at + 1]
+const section = sections.find(s => s.pages.some(p => p.id === page.id))!
+const nav = sections.map(s => ({ title: s.title, pages: s.pages.map(p => ({ id: p.id, label: p.data.label ?? p.data.title })) }))
+const { Content } = await render(page)
+---
+<Base
+  title={page.data.title}
+  description={page.data.description}
+  path={`/docs/${page.id}/`}
+  jsonLd={breadcrumbJsonLd(site, [[site.name, "/"], ["Guide", "/docs/"], [page.data.title, `/docs/${page.id}/`]])}
+>
+  <div class="doc section">
+    <DocNav nav={nav} current={page.id} />
+    <article class="doc-body">
+      <p class="eyebrow">{section.title}</p>
+      <h1>{page.data.title}</h1>
+      <div class="prose"><Content /></div>
+      <div class="doc-pager">
+        {previous ? <a href={`/docs/${previous.id}/`}><span>Previous</span>{previous.data.title}</a> : <span />}
+        {next && <a class="next" href={`/docs/${next.id}/`}><span>Next</span>{next.data.title}</a>}
+      </div>
+    </article>
+  </div>
+</Base>

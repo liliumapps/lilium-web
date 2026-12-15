@@ -1,0 +1,27 @@
+---
+// /docs/: every section and page of the guide.
+import site from "virtual:lilium/site"
+import Base from "../../layouts/Base.astro"
+import { getGuide } from "./guide"
+
+const { sections } = await getGuide()
+---
+<Base title="Guide" description={site.docs!.description} path="/docs/">
+  <section class="section guide">
+    <p class="eyebrow center">Guide</p>
+    <h1 class="center">{site.docs!.heading}</h1>
+    {sections.map(section => (
+      <div class="guide-section">
+        <h2>{section.title}</h2>
+        <div class="guide-grid">
+          {section.pages.map(page => (
+            <a class="guide-card" href={`/docs/${page.id}/`}>
+              <h3>{page.data.title}</h3>
+              <p>{page.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+</Base>

@@ -1,0 +1,43 @@
+---
+// The home page's opening: a pill, the promise, a line under it, the buttons
+// (the default slot), a note, and the app in a phone rising out of the bottom.
+import PhoneScreen from "./PhoneScreen.astro"
+
+interface Props {
+  /** [badge, words]: "New", "Copy speed, live". */
+  pill?: [string, string]
+  /** Where the pill links, if anywhere (a release note, say). */
+  pillHref?: string
+  title: string
+  sub: string
+  note?: string
+  /** The app in a phone; or put anything in the "media" slot instead (the studio's banners). */
+  screen?: { name: string; label: string }
+}
+const { pill, pillHref, title, sub, note, screen } = Astro.props
+const Pill = pillHref ? "a" : "p"
+---
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      {pill && (
+        <Pill class="pill" href={pillHref}>
+          <span>{pill[0]}</span> {pill[1]}
+        </Pill>
+      )}
+      <h1>{title}</h1>
+      <p class="hero-sub">{sub}</p>
+      <div class="hero-actions"><slot /></div>
+      {note && <p class="hero-note">{note}</p>}
+    </div>
+    {Astro.slots.has("media") ? (
+      <slot name="media" />
+    ) : (
+      screen && (
+        <div class="hero-media">
+          <PhoneScreen name={screen.name} label={screen.label} eager />
+        </div>
+      )
+    )}
+  </div>
+</section>
