@@ -26,7 +26,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: "Lumen",
-    folder: "LumenFileManager",
+    folder: "LumenAndroid",
     url: "https://lumen.liliumapps.com",
     banner: "/apps/lumen.webp",
     store: "https://play.google.com/store/apps/details?id=com.liliumapps.lumenfiles",
