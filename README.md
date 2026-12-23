@@ -37,9 +37,10 @@ everything else.
   and `PhoneScreen`. `Base` (`src/layouts`) draws `<head>`, the nav, and the
   footer (Lilium Apps' mark, tagline, other apps, website, email, Reddit, X).
 - **Typefaces** (`site.fonts`): a site's own, from font packages it depends on.
-- **Terminal apps** (`src/components/tui`, `src/styles/tui.css`): `Palette` and
-  `Window`, and the styles of hop's home page: the stage, a playable terminal,
-  the trail, and the keyboard. Only pages that use `Palette` load them, and
+- **Terminal apps** (`src/components/tui`, `src/styles/tui.css`): `Palette`,
+  `Window`, and `Slides` (screenshots that change as the page scrolls), and the
+  styles of hop's home page: the stage, a playable terminal, the trail, and the
+  keyboard. Only pages that use `Palette` load them, and
   their colours come from the site.
 - **Blog** with groups, turned on by a site's first article. Each article has one URL, `/blog/<slug>/`. The lists
   only link to articles: everything is at `/blog/`, each group at
