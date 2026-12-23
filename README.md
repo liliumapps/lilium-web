@@ -1,7 +1,7 @@
 # lilium-web
 
 The shared Astro theme for Lilium Apps' websites: the app sites (lumen,
-tesselpass, vlc) and the studio's own, liliumapps.com (`kind: "studio"`).
+tesselpass, vlc, hop) and the studio's own, liliumapps.com (`kind: "studio"`).
 Nothing is published: each site depends on it as
 `"@liliumapps/web": "file:../../liliumapps/lilium-web"`, so it must sit
 beside the sites as in the LiliumApps folder. In CI, each site's deploy
@@ -36,6 +36,11 @@ everything else.
   `Features`, `Principles`, `Reviews`, `Tiles`, `Faq`, `LatestPosts`, `Cta`,
   and `PhoneScreen`. `Base` (`src/layouts`) draws `<head>`, the nav, and the
   footer (Lilium Apps' mark, tagline, other apps, website, email, Reddit, X).
+- **Typefaces** (`site.fonts`): a site's own, from font packages it depends on.
+- **Terminal apps** (`src/components/tui`, `src/styles/tui.css`): `Palette` and
+  `Window`, and the styles of hop's home page: the stage, a playable terminal,
+  the trail, and the keyboard. Only pages that use `Palette` load them, and
+  their colours come from the site.
 - **Blog** with groups, turned on by a site's first article. Each article has one URL, `/blog/<slug>/`. The lists
   only link to articles: everything is at `/blog/`, each group at
   `/blog/<group>/`, 12 to a page (`/blog/page/2/`, `/blog/<group>/page/2/`).

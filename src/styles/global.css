@@ -14,6 +14,19 @@
   box-sizing: border-box;
 }
 
+/* A site may bring its own typefaces (site.fonts). */
+h1,
+h2,
+h3,
+.nav-logo {
+  font-family: var(--font-heading, inherit);
+}
+
+code,
+pre {
+  font-family: var(--font-mono, monospace);
+}
+
 body {
   margin: 0;
   line-height: 1.55;
@@ -1086,9 +1099,56 @@ a.pill:hover {
   background: var(--mist) !important;
 }
 
+.prose pre,
+.prose pre span {
+  color: var(--shiki-light);
+}
+
+:root[data-theme="dark"] .prose pre,
+:root[data-theme="dark"] .prose pre span {
+  color: var(--shiki-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .prose pre,
+  :root:not([data-theme="light"]) .prose pre span {
+    color: var(--shiki-dark);
+  }
+}
+
 .prose pre code {
   padding: 0;
   background: none;
+}
+
+/* A wide table scrolls inside its own box. */
+.prose table {
+  display: block;
+  overflow-x: auto;
+  margin: 18px 0 24px;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+
+.prose :is(th, td) {
+  padding: 9px 20px 9px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  color: var(--ink-soft);
+}
+
+.prose th {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose td:first-child {
+  min-width: 5.5em;
+}
+
+.prose td:last-child {
+  min-width: 12em;
 }
 
 /* Callouts: a blockquote, its first bold words the label. */

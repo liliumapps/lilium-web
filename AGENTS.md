@@ -3,8 +3,8 @@
 The shared Astro 7 theme for the app sites. Read README.md first.
 
 - Every change here ships to every site that uses it (liliumapps.com, lumen,
-  tesselpass, vlc). After a change, run `npm run check` in each site; all four
-  must pass. `apps.ts` feeds the studio page and every app site's footer.
+  tesselpass, vlc, hop). After a change, run `npm run check` in each site; all
+  five must pass. `apps.ts` feeds the studio page and every app site's footer.
 - Keep sites free of their own CSS and layout: if a site needs something
   new, add a component or option here, built from the tokens.
 - Colours come only from tokens (`var(--accent)` and so on). Don't hard-code

@@ -19,6 +19,7 @@ export { defineSite, studio, apps, projects } from "./config"
 export type { SiteConfig, Group, DocsConfig } from "./config"
 
 const VIRTUAL = "virtual:lilium/site"
+const FONTS = "virtual:lilium/fonts"
 
 export default function lilium(site: SiteConfig): AstroIntegration {
   // Fail early on a palette that doesn't pass contrast.
@@ -60,6 +61,8 @@ export default function lilium(site: SiteConfig): AstroIntegration {
           site: site.url,
           trailingSlash: "always",
           build: { format: "directory" },
+          // Code in both modes: global.css picks the one that matches the page.
+          markdown: { shikiConfig: { themes: { light: "github-light-high-contrast", dark: "github-dark" }, defaultColor: false } },
           vite: {
             plugins: [
               {
@@ -67,6 +70,12 @@ export default function lilium(site: SiteConfig): AstroIntegration {
                 resolveId: (id: string) => (id === VIRTUAL ? "\0" + VIRTUAL : undefined),
                 load: (id: string) =>
                   id === "\0" + VIRTUAL ? `export { default } from ${JSON.stringify(siteConfig)}` : undefined,
+              },
+              {
+                name: "lilium-fonts",
+                resolveId: (id: string) => (id === FONTS ? "\0" + FONTS : undefined),
+                load: (id: string) =>
+                  id === "\0" + FONTS ? (site.fonts?.load ?? []).map(f => `import ${JSON.stringify(f)}`).join("\n") + "\nexport {}" : undefined,
               },
             ],
             // The theme is linked from ../../liliumapps/lilium-web: resolve its

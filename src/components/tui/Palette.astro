@@ -1,0 +1,19 @@
+---
+// The colours of a terminal app's site: `term` is the app's own palette (its
+// windows look like the app), and `stage` is the ground its hero stands on.
+// Put it once at the top of a page that uses the tui components; it also
+// brings their stylesheet.
+import "../../styles/tui.css"
+
+type Colours = Record<string, string>
+interface Props {
+  light: Colours
+  dark: Colours
+}
+const { light, dark } = Astro.props
+const vars = (c: Colours) => Object.entries(c).map(([k, v]) => `--t-${k}:${v};`).join("")
+const css =
+  `:root{${vars(light)}}:root[data-theme="dark"]{${vars(dark)}}` +
+  `@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${vars(dark)}}}`
+---
+<style is:inline set:html={css}></style>

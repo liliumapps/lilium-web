@@ -1,0 +1,12 @@
+---
+// A terminal window around whatever is in it. `title` is the tab's text.
+interface Props {
+  title?: string
+  class?: string
+}
+const { title, class: extra } = Astro.props
+---
+<div class:list={["tui", extra]}>
+  {title && <p class="tui-title">{title}</p>}
+  <slot />
+</div>

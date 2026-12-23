@@ -43,6 +43,8 @@ export interface SiteConfig {
   utmSource: string
   /** The app's colour; the whole palette, light and dark, comes from it (see tokens.ts). */
   brand: BrandInput
+  /** Typefaces instead of the theme's: `load` is the packages with the font files (a site dependency), the others are CSS font-family values. */
+  fonts?: { load: string[]; heading?: string; mono?: string }
   /** The app's Google Play page. */
   googlePlay?: string
   /** False until the app is on Google Play: store buttons say "Coming soon" and link nowhere. Default true. */

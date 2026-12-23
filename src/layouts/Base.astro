@@ -10,6 +10,7 @@ import { palette, tokensCss } from "../tokens"
 import { getBlog } from "../blog"
 import Nav from "../components/Nav.astro"
 import Footer from "../components/Footer.astro"
+import "virtual:lilium/fonts"
 import "../styles/global.css"
 
 interface Props {
@@ -27,7 +28,9 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} ${site.kind
 const summary = description || site.description
 const url = pagePath && `${site.url}${pagePath}`
 const imageUrl = image.startsWith("http") ? image : `${site.url}${image}`
-const css = tokensCss(site.brand)
+const { heading, mono } = site.fonts ?? {}
+const fonts = (heading ? `--font-heading:${heading};` : "") + (mono ? `--font-mono:${mono};` : "")
+const css = tokensCss(site.brand) + (fonts && `:root{${fonts}}`)
 const hasSvgIcon = fs.existsSync(path.join(process.cwd(), "public/favicon.svg"))
 const og = site.ogImage ?? { width: 1024, height: 500 }
 const { posts } = await getBlog()
