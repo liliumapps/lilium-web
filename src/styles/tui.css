@@ -537,6 +537,95 @@
   align-items: start;
 }
 
+/* --- Screenshots, one at a time (tui/Slides.astro) ------------------------------ */
+
+.slides-pick {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.slides-pick button {
+  flex: none;
+  padding: 9px 16px 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+.slides-pick button:hover { color: var(--ink); }
+
+.slides-pick button[aria-pressed="true"] {
+  border-color: var(--t-stage);
+  background: var(--t-stage);
+  color: var(--t-stage-ink);
+}
+
+.slides-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: 14px;
+}
+
+.slides-pick::-webkit-scrollbar,
+.slides-track::-webkit-scrollbar { display: none; }
+
+.slides-track figure {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.slides-track img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--t-border);
+  border-radius: 14px;
+}
+
+.slides-track figcaption {
+  margin-top: 14px;
+  color: var(--ink-soft);
+}
+
+/* Held in place while the page scrolls through the slides. The picture gets the
+   height that is left under the menu, beside the buttons and the line below. */
+@media (scripting: enabled) and (min-height: 520px) {
+  /* 60svh a step; the first and last slide take two (Slides.astro). */
+  .slides { height: calc(100svh + (var(--slides) + 2) * 60svh); }
+
+  .slides-pin {
+    --tall: calc(100svh - 236px);
+    position: sticky;
+    top: 92px;
+    max-width: calc(var(--tall) * var(--shape));
+  }
+
+  .slides-track { overflow-x: hidden; }
+
+  /* Too narrow for the whole picture: show its busy part, larger. */
+  @media (max-width: 760px) {
+    .slides-pin { max-width: none; }
+
+    .slides-track img {
+      height: min(var(--tall), 122vw);
+      object-fit: cover;
+      object-position: 7% 0;
+    }
+  }
+}
+
 /* --- The last word ------------------------------------------------------------ */
 
 .tui-close {

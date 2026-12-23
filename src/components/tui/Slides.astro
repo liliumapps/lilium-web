@@ -1,0 +1,97 @@
+---
+// Screenshots one at a time. The section holds still while the page scrolls
+// through the slides, then lets go (tui.css pins it). On a short screen or
+// without scripts it is a row to swipe. The buttons go straight to a slide.
+interface Slide {
+  src: string
+  alt: string
+  /** The button: a key to press, and what it does. */
+  key: string
+  name: string
+  /** A line below the picture. */
+  text: string
+}
+interface Props {
+  label: string
+  width: number
+  height: number
+  slides: Slide[]
+}
+const { label, width, height, slides } = Astro.props
+---
+<div class="slides" role="group" aria-roledescription="slideshow" aria-label={label} style={`--slides:${slides.length};--shape:${width / height}`} data-slides>
+  <div class="slides-pin" data-slides-pin>
+    <div class="slides-pick" data-slides-pick>
+      {slides.map((s, i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"}><kbd>{s.key}</kbd> {s.name}</button>)}
+    </div>
+    <div class="slides-track" tabindex="0" role="group" aria-label={`${label}, scrolls sideways`} data-slides-track>
+      {slides.map((s, i) => (
+        <figure role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.name}`}>
+          <a href={s.src} aria-label={`Open at full size: ${s.name}`}><img src={s.src} alt={s.alt} width={width} height={height} loading="lazy" decoding="async" /></a>
+          <figcaption>{s.text}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</div>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>("[data-slides]")) {
+    const pin = box.querySelector<HTMLElement>("[data-slides-pin]")!
+    const track = box.querySelector<HTMLElement>("[data-slides-track]")!
+    const pick = box.querySelector<HTMLElement>("[data-slides-pick]")!
+    const buttons = [...pick.querySelectorAll("button")]
+    const slides = [...track.children] as HTMLElement[]
+    const still = matchMedia("(prefers-reduced-motion: reduce)")
+    const behavior = () => (still.matches ? "instant" : "smooth") as ScrollBehavior
+    const clamp = (i: number) => Math.max(0, Math.min(slides.length - 1, i))
+    let shown = 0
+
+    // While pinned, how far the page has come decides the slide. The first and
+    // the last get two steps, as the page is still arriving or about to leave.
+    const steps = slides.length + 2
+    const pinned = () => getComputedStyle(pin).position === "sticky"
+    const room = () => box.offsetHeight - pin.offsetHeight
+    const start = () => scrollY + box.getBoundingClientRect().top - parseFloat(getComputedStyle(pin).top)
+
+    const slideTo = (i: number, how = behavior()) =>
+      track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: how })
+    const mark = (i: number) => {
+      shown = i
+      buttons.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)))
+      // Keep the button in view on a phone, without moving the page.
+      pick.scrollTo({ left: buttons[i].offsetLeft - buttons[0].offsetLeft - 12, behavior: behavior() })
+    }
+    const follow = () => {
+      if (!pinned()) return
+      const i = clamp(Math.floor(((scrollY - start()) / room()) * steps) - 1)
+      if (i === shown) return
+      mark(i)
+      slideTo(i)
+    }
+    const go = (i: number) => {
+      const middle = i === 0 ? 1 : i === slides.length - 1 ? steps - 1 : i + 1.5
+      if (pinned()) scrollTo({ top: start() + (room() * middle) / steps, behavior: behavior() })
+      else slideTo(i)
+    }
+
+    buttons.forEach((b, i) => b.addEventListener("click", () => go(i)))
+    track.addEventListener("keydown", e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+      if (!step) return
+      e.preventDefault()
+      go(clamp(shown + step))
+    })
+    // Tab can reach a slide that is not shown.
+    track.addEventListener("focusin", e => {
+      const i = slides.findIndex(s => s.contains(e.target as Node))
+      if (i >= 0 && i !== shown) go(i)
+    })
+    track.addEventListener("scroll", () => {
+      const i = clamp(Math.round(track.scrollLeft / track.clientWidth))
+      if (!pinned() && i !== shown) mark(i)
+    }, { passive: true })
+    addEventListener("scroll", follow, { passive: true })
+    addEventListener("resize", () => { follow(); slideTo(shown, "instant") })
+    follow()
+  }
+</script>
