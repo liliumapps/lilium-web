@@ -6,7 +6,7 @@
 // public/apps/ (1024 × 500, the Play feature graphic) for its card. Developer
 // tools set `install` (their install guide) and `source` (their repository)
 // instead of `store`; they are listed under Developer tools, with `banner`
-// showing a terminal recording.
+// showing a terminal recording or screenshot.
 
 export interface Project {
   name: string
@@ -88,6 +88,19 @@ export const projects: Project[] = [
     status: "Free & open source",
     summary:
       "A context-aware command launcher for your terminal: cheat sheets, project commands, bookmarks, and history in one search, with argument memory and shareable cheat repos.",
+    listed: true,
+  },
+  {
+    name: "hop",
+    folder: "hop",
+    url: "https://hop.liliumapps.com",
+    banner: "/apps/hop.webp",
+    install: "https://hop.liliumapps.com/docs/install/",
+    source: "https://github.com/liliumapps/hop",
+    platforms: ["Mac", "Linux"],
+    status: "Free & open source",
+    summary:
+      "Jump between your git repos, see which ones need you, and review, stage, and commit changes without leaving the keyboard.",
     listed: true,
   },
   {
