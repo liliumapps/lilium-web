@@ -1273,6 +1273,55 @@ a.pill:hover {
   color: var(--accent);
 }
 
+/* --- Google's own Play badge: never recoloured or reshaped ------------------ */
+
+.play-badge {
+  display: inline-block;
+  line-height: 0;
+}
+
+.play-badge img {
+  width: auto;
+  height: 52px;
+}
+
+/* --- Buy Me a Coffee: its own yellow and ink, the same in light and dark ---- */
+
+.coffee,
+.nav nav .coffee {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: #ffdd00;
+  color: #0d0c22;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.coffee:hover,
+.nav nav .coffee:hover {
+  background: #ffe640;
+  color: #0d0c22;
+}
+
+.coffee svg {
+  flex: none;
+}
+
+.footer .coffee {
+  margin-top: 16px;
+}
+
+.nav nav .coffee.compact {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+
 /* --- The studio: project cards and the banner hero ------------------------ */
 
 .nav-logo .wordmark {
@@ -1540,6 +1589,20 @@ a.pill:hover {
   }
 }
 
+/* The text links need about 700px beside the name and the buttons. */
+@media (max-width: 700px) {
+  .nav nav a:not(.nav-cta, .coffee) {
+    display: none;
+  }
+}
+
+/* No room in the nav on a phone; the footer still has the full button. */
+@media (max-width: 420px) {
+  .nav nav .coffee {
+    display: none;
+  }
+}
+
 @media (max-width: 560px) {
   .nav-pill {
     gap: 12px;
@@ -1547,10 +1610,6 @@ a.pill:hover {
 
   .nav nav {
     gap: 14px;
-  }
-
-  .nav nav a:not(.nav-cta) {
-    display: none;
   }
 
   .hero {

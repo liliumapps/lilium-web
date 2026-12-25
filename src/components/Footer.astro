@@ -3,7 +3,8 @@
 // website, email, Reddit, and X), and the site's own links. On the studio's
 // own site the mark is its copyright, and the apps are on the page already.
 import site from "virtual:lilium/site"
-import { apps, studio } from "../config"
+import { apps, showsCoffee, studio } from "../config"
+import Coffee from "./Coffee.astro"
 import { getBlog } from "../blog"
 import { entries } from "../entries"
 import { utm } from "../utm"
@@ -39,6 +40,7 @@ const hasPrivacy = (await entries("pages")).some((p: { id: string }) => p.id ===
       {" · "}
       <a href={tag(studio.developerPage, "more_apps")}>All apps on Google Play</a>
     </p>}
+    {showsCoffee(site) && <Coffee />}
   </div>
   <div>
     <p class="footer-links">
@@ -46,7 +48,6 @@ const hasPrivacy = (await entries("pages")).some((p: { id: string }) => p.id ===
       {site.docs && <a href="/docs/">Guide</a>}
       {site.source && <a href={site.source.url} target="_blank" rel="noopener noreferrer">GitHub ({site.source.license})</a>}
       {isStudio && <a href={tag(studio.developerPage, "footer")}>Google Play</a>}
-      {isStudio && <a href={studio.coffee}>Buy us a coffee</a>}
       {hasPrivacy && <a href="/privacy/">Privacy</a>}
       <a href="/llms.txt">llms.txt</a>
     </p>

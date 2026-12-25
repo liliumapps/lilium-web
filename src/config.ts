@@ -95,6 +95,9 @@ export const studio = {
   coffee: "https://buymeacoffee.com/liliumapps",
 }
 
+/** Buy Me a Coffee shows on the studio's site and on open-source projects' sites. */
+export const showsCoffee = (site: { kind?: string; source?: unknown }) => site.kind === "studio" || !!site.source
+
 export { projects, type Project } from "./apps"
 import { projects } from "./apps"
 

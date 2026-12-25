@@ -8,7 +8,8 @@ The shared Astro 7 theme for the app sites. Read README.md first.
 - Keep sites free of their own CSS and layout: if a site needs something
   new, add a component or option here, built from the tokens.
 - Colours come only from tokens (`var(--accent)` and so on). Don't hard-code
-  a colour in CSS, except the phone frame and white text on the hero.
+  a colour in CSS, except the phone frame, white text on the hero, and Buy Me a
+  Coffee's yellow.
 - One URL per piece of content. Never add a route that shows an article's
   text anywhere except `/blog/<slug>/`. Lists link to articles; they don't
   embed them.
