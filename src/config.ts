@@ -92,6 +92,7 @@ export const studio = {
   developerPage: "https://play.google.com/store/apps/dev?id=6497481824038903914",
   reddit: "https://www.reddit.com/r/LiliumApps/",
   x: "https://x.com/liliumapps",
+  coffee: "https://buymeacoffee.com/liliumapps",
 }
 
 export { projects, type Project } from "./apps"

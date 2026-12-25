@@ -46,6 +46,7 @@ const hasPrivacy = (await entries("pages")).some((p: { id: string }) => p.id ===
       {site.docs && <a href="/docs/">Guide</a>}
       {site.source && <a href={site.source.url} target="_blank" rel="noopener noreferrer">GitHub ({site.source.license})</a>}
       {isStudio && <a href={tag(studio.developerPage, "footer")}>Google Play</a>}
+      {isStudio && <a href={studio.coffee}>Buy us a coffee</a>}
       {hasPrivacy && <a href="/privacy/">Privacy</a>}
       <a href="/llms.txt">llms.txt</a>
     </p>
