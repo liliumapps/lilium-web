@@ -58,7 +58,10 @@ if (post) {
       <div class="prose">
         <view.Content />
       </div>
-      <p><StoreButton campaign="blog" /></p>
+      {/* A site for something that isn't on Google Play (hop) ends with its own button. */}
+      <p>
+        {site.cta && !site.googlePlay ? <a class="button" href={site.cta.href}>{site.cta.label}</a> : <StoreButton campaign="blog" />}
+      </p>
       {view.related.length > 0 && (
         <section class="related">
           <h2>Read next</h2>
