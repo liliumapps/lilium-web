@@ -75,6 +75,7 @@ every app site's footer links to the other projects with a website.
 ```bash
 node scripts/check-site.mjs <site>/dist            # links, anchors, canonicals, sitemap; every site's `npm run check`
 node scripts/changelog-to-posts.mjs <CHANGELOG.md> <site>/src/content/blog --app Lumen --prefix lumen
+node scripts/medium.mjs <site> <slug>              # opens a built article as a page to copy into Medium
 ```
 
 `changelog-to-posts.mjs` writes one release-notes article per version in an
