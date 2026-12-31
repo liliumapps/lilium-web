@@ -59,7 +59,7 @@ export const projects: Project[] = [
   },
   {
     name: "VLC Stream and Remote",
-    folder: "VLCRemote",
+    folder: "vlcremote",
     url: "https://vlc.liliumapps.com",
     banner: "/apps/vlc.webp",
     store: "https://play.google.com/store/apps/details?id=tuple.me.vlcremote",
